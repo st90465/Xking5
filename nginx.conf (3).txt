@@ -1,0 +1,11 @@
+worker_processes auto;
+events {}
+stream {
+    upstream backend {
+        server 54.155.173.117:80;
+    }
+    server {
+        listen 8080;
+        proxy_pass backend;
+    }
+}
